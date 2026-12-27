@@ -1,0 +1,31 @@
+ativo,tipo,nivel,score,regime,causa_provavel,acao_recomendada,vibracao_mm_s,temperatura_c,ferro_ppm
+CAM-10,caminhao,CRITICO,100.0,operacao,rolamento/lubrificação provável (vibração + metal no óleo),Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope,5.68,89.66,30.5
+COL-20,colhedora,CRITICO,100.0,operacao,rolamento/lubrificação provável (vibração + metal no óleo),Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope,6.76,92.6,27.9
+MOT-30,motor,CRITICO,100.0,operacao,rolamento/lubrificação provável (vibração + metal no óleo),Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope,6.03,90.81,33.9
+BOM-17,bomba,CRITICO,72.0,operacao,rolamento/lubrificação provável (vibração + metal no óleo),Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope,7.32,93.64,67.4
+CAM-28,caminhao,CRITICO,72.0,operacao,rolamento/lubrificação provável (vibração + metal no óleo),Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope,7.43,94.09,64.6
+TRA-19,trator,CRITICO,70.0,operacao,contaminação externa (poeira) com desgaste em curso,"Inspecionar filtro de ar, vedação e respiro; trocar óleo/filtro e reamostrar",5.06,89.5,92.7
+MOT-18,motor,ALERTA,60.4,carga_alta,rolamento/lubrificação provável (vibração + metal no óleo),Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope,6.68,91.87,46.8
+CAR-09,carreta,ALERTA,60.0,operacao,contaminação externa (poeira) com desgaste em curso,"Inspecionar filtro de ar, vedação e respiro; trocar óleo/filtro e reamostrar",4.61,87.34,90.9
+CAR-27,carreta,ALERTA,58.0,operacao,rolamento/lubrificação provável (vibração + metal no óleo),Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope,6.87,93.74,55.2
+COL-08,colhedora,ALERTA,58.0,operacao,rolamento/lubrificação provável (vibração + metal no óleo),Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope,6.98,92.8,58.7
+TRA-07,trator,ALERTA,58.0,operacao,rolamento/lubrificação provável (vibração + metal no óleo),Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope,6.4,92.86,49.5
+BOM-29,bomba,ALERTA,50,carga_alta,contaminação externa (poeira) com desgaste em curso,"Inspecionar filtro de ar, vedação e respiro; trocar óleo/filtro e reamostrar",4.85,88.36,90.5
+BOM-05,bomba,OK,0,operacao,sem anomalia relevante,Monitorar na rotina,3.05,85.27,9.3
+BOM-11,bomba,OK,0,carga_alta,sem anomalia relevante,Monitorar na rotina,3.01,84.93,6.7
+BOM-23,bomba,OK,0,operacao,sem anomalia relevante,Monitorar na rotina,3.1,84.73,4.9
+CAM-04,caminhao,OK,0,operacao,sem anomalia relevante,Monitorar na rotina,2.27,81.37,10.8
+CAM-16,caminhao,OK,0,operacao,sem anomalia relevante,Monitorar na rotina,3.17,84.4,6.4
+CAM-22,caminhao,OK,0,operacao,sem anomalia relevante,Monitorar na rotina,2.83,83.47,11.3
+CAR-03,carreta,OK,0,operacao,sem anomalia relevante,Monitorar na rotina,2.7,83.41,2.9
+CAR-15,carreta,OK,0,operacao,sem anomalia relevante,Monitorar na rotina,1.66,81.13,7.7
+CAR-21,carreta,OK,0,operacao,sem anomalia relevante,Monitorar na rotina,2.98,83.54,7.8
+COL-02,colhedora,OK,0,operacao,sem anomalia relevante,Monitorar na rotina,2.29,83.91,14.8
+COL-14,colhedora,OK,0,operacao,sem anomalia relevante,Monitorar na rotina,2.26,82.49,8.7
+COL-26,colhedora,OK,0,operacao,sem anomalia relevante,Monitorar na rotina,2.9,84.24,4.0
+MOT-06,motor,OK,0,carga_alta,sem anomalia relevante,Monitorar na rotina,2.74,84.37,6.1
+MOT-12,motor,OK,0,carga_alta,sem anomalia relevante,Monitorar na rotina,2.54,84.41,6.3
+MOT-24,motor,OK,0,operacao,sem anomalia relevante,Monitorar na rotina,2.98,84.44,1.5
+TRA-01,trator,OK,0,operacao,sem anomalia relevante,Monitorar na rotina,2.85,84.41,10.4
+TRA-13,trator,OK,0,operacao,sem anomalia relevante,Monitorar na rotina,2.77,85.0,8.7
+TRA-25,trator,OK,0,operacao,sem anomalia relevante,Monitorar na rotina,2.71,82.99,10.6

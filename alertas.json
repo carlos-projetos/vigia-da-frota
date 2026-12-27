@@ -1,0 +1,1017 @@
+[
+  {
+    "ativo": "CAM-10",
+    "tipo": "caminhao",
+    "nivel": "CRITICO",
+    "score": 100.0,
+    "causa_provavel": "rolamento/lubrificação provável (vibração + metal no óleo)",
+    "acao_recomendada": "Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [
+      {
+        "regra": "vibracao_mm_s_z",
+        "descricao": "vibracao_mm_s 5.68 vs baseline operacao 1.97 (z robusto 13.9, n=76)",
+        "contribuicao": 26.0,
+        "valor": 5.68,
+        "referencia": 1.97
+      },
+      {
+        "regra": "temperatura_c_z",
+        "descricao": "temperatura_c 89.66 vs baseline operacao 82.55 (z robusto 4.0, n=76)",
+        "contribuicao": 17.5,
+        "valor": 89.66,
+        "referencia": 82.55
+      },
+      {
+        "regra": "consumo_l_h_z",
+        "descricao": "consumo_l_h 19.36 vs baseline operacao 16.10 (z robusto 4.0, n=76)",
+        "contribuicao": 17.5,
+        "valor": 19.36,
+        "referencia": 16.1
+      },
+      {
+        "regra": "vibracao_alta",
+        "descricao": "vibração 5.7 mm/s RMS ≥ 4.5",
+        "contribuicao": 16,
+        "valor": 5.68,
+        "referencia": 4.5
+      },
+      {
+        "regra": "oleo_ferro_taxa",
+        "descricao": "taxa de ferro 122 ppm/1.000h elevada",
+        "contribuicao": 12,
+        "valor": 122.0,
+        "referencia": 70
+      },
+      {
+        "regra": "vibracao_mm_s_cusum",
+        "descricao": "deriva sustentada de vibracao_mm_s (CUSUM 78.3, EWMA 5.63, inclinação +0.407/leitura)",
+        "contribuicao": 10.0,
+        "valor": 78.3,
+        "referencia": 5.0
+      },
+      {
+        "regra": "temperatura_c_cusum",
+        "descricao": "deriva sustentada de temperatura_c (CUSUM 19.6, EWMA 89.57, inclinação +0.895/leitura)",
+        "contribuicao": 10.0,
+        "valor": 19.6,
+        "referencia": 5.0
+      },
+      {
+        "regra": "consumo_alto",
+        "descricao": "consumo muito acima do baseline do regime",
+        "contribuicao": 4,
+        "valor": null,
+        "referencia": null
+      }
+    ],
+    "qualidade": [
+      "ferro_ppm salto brusco isolado (7.2 → 30.5) — confirmar leitura"
+    ],
+    "metricas": {
+      "vibracao_mm_s": 5.68,
+      "temperatura_c": 89.66,
+      "consumo_l_h": 19.36,
+      "pressao_oleo_bar": 3.65,
+      "ferro_ppm": 30.5
+    }
+  },
+  {
+    "ativo": "COL-20",
+    "tipo": "colhedora",
+    "nivel": "CRITICO",
+    "score": 100.0,
+    "causa_provavel": "rolamento/lubrificação provável (vibração + metal no óleo)",
+    "acao_recomendada": "Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [
+      {
+        "regra": "vibracao_mm_s_z",
+        "descricao": "vibracao_mm_s 6.76 vs baseline operacao 3.05 (z robusto 13.9, n=71)",
+        "contribuicao": 26.0,
+        "valor": 6.76,
+        "referencia": 3.05
+      },
+      {
+        "regra": "consumo_l_h_z",
+        "descricao": "consumo_l_h 20.81 vs baseline operacao 17.10 (z robusto 4.2, n=71)",
+        "contribuicao": 18.7,
+        "valor": 20.81,
+        "referencia": 17.1
+      },
+      {
+        "regra": "vibracao_alta",
+        "descricao": "vibração 6.8 mm/s RMS ≥ 4.5",
+        "contribuicao": 16,
+        "valor": 6.76,
+        "referencia": 4.5
+      },
+      {
+        "regra": "temperatura_c_z",
+        "descricao": "temperatura_c 92.60 vs baseline operacao 84.90 (z robusto 3.2, n=71)",
+        "contribuicao": 12.2,
+        "valor": 92.6,
+        "referencia": 84.9
+      },
+      {
+        "regra": "oleo_ferro_taxa",
+        "descricao": "taxa de ferro 112 ppm/1.000h elevada",
+        "contribuicao": 12,
+        "valor": 111.6,
+        "referencia": 70
+      },
+      {
+        "regra": "vibracao_mm_s_cusum",
+        "descricao": "deriva sustentada de vibracao_mm_s (CUSUM 62.6, EWMA 6.30, inclinação +0.392/leitura)",
+        "contribuicao": 10.0,
+        "valor": 62.6,
+        "referencia": 5.0
+      },
+      {
+        "regra": "temperatura_c_cusum",
+        "descricao": "deriva sustentada de temperatura_c (CUSUM 13.7, EWMA 92.18, inclinação +0.934/leitura)",
+        "contribuicao": 10.0,
+        "valor": 13.7,
+        "referencia": 5.0
+      },
+      {
+        "regra": "consumo_alto",
+        "descricao": "consumo muito acima do baseline do regime",
+        "contribuicao": 4,
+        "valor": null,
+        "referencia": null
+      }
+    ],
+    "qualidade": [
+      "ferro_ppm salto brusco isolado (6.6 → 27.9) — confirmar leitura"
+    ],
+    "metricas": {
+      "vibracao_mm_s": 6.76,
+      "temperatura_c": 92.6,
+      "consumo_l_h": 20.81,
+      "pressao_oleo_bar": 3.59,
+      "ferro_ppm": 27.9
+    }
+  },
+  {
+    "ativo": "MOT-30",
+    "tipo": "motor",
+    "nivel": "CRITICO",
+    "score": 100.0,
+    "causa_provavel": "rolamento/lubrificação provável (vibração + metal no óleo)",
+    "acao_recomendada": "Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [
+      {
+        "regra": "vibracao_mm_s_z",
+        "descricao": "vibracao_mm_s 6.03 vs baseline operacao 2.29 (z robusto 14.8, n=67)",
+        "contribuicao": 26.0,
+        "valor": 6.03,
+        "referencia": 2.29
+      },
+      {
+        "regra": "vibracao_alta",
+        "descricao": "vibração 6.0 mm/s RMS ≥ 4.5",
+        "contribuicao": 16,
+        "valor": 6.03,
+        "referencia": 4.5
+      },
+      {
+        "regra": "consumo_l_h_z",
+        "descricao": "consumo_l_h 20.10 vs baseline operacao 16.20 (z robusto 3.8, n=67)",
+        "contribuicao": 15.8,
+        "valor": 20.1,
+        "referencia": 16.2
+      },
+      {
+        "regra": "temperatura_c_z",
+        "descricao": "temperatura_c 90.81 vs baseline operacao 83.40 (z robusto 3.3, n=67)",
+        "contribuicao": 12.8,
+        "valor": 90.81,
+        "referencia": 83.4
+      },
+      {
+        "regra": "oleo_ferro_taxa",
+        "descricao": "taxa de ferro 136 ppm/1.000h elevada",
+        "contribuicao": 12,
+        "valor": 135.6,
+        "referencia": 70
+      },
+      {
+        "regra": "vibracao_mm_s_cusum",
+        "descricao": "deriva sustentada de vibracao_mm_s (CUSUM 102.1, EWMA 6.25, inclinação +0.457/leitura)",
+        "contribuicao": 10.0,
+        "valor": 102.1,
+        "referencia": 5.0
+      },
+      {
+        "regra": "temperatura_c_cusum",
+        "descricao": "deriva sustentada de temperatura_c (CUSUM 22.1, EWMA 91.77, inclinação +0.943/leitura)",
+        "contribuicao": 10.0,
+        "valor": 22.1,
+        "referencia": 5.0
+      },
+      {
+        "regra": "consumo_alto",
+        "descricao": "consumo muito acima do baseline do regime",
+        "contribuicao": 4,
+        "valor": null,
+        "referencia": null
+      }
+    ],
+    "qualidade": [
+      "ferro_ppm salto brusco isolado (7.2 → 33.9) — confirmar leitura"
+    ],
+    "metricas": {
+      "vibracao_mm_s": 6.03,
+      "temperatura_c": 90.81,
+      "consumo_l_h": 20.1,
+      "pressao_oleo_bar": 3.37,
+      "ferro_ppm": 33.9
+    }
+  },
+  {
+    "ativo": "BOM-17",
+    "tipo": "bomba",
+    "nivel": "CRITICO",
+    "score": 72.0,
+    "causa_provavel": "rolamento/lubrificação provável (vibração + metal no óleo)",
+    "acao_recomendada": "Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [
+      {
+        "regra": "vibracao_severa",
+        "descricao": "vibração 7.3 mm/s RMS ≥ 7.1 (severa)",
+        "contribuicao": 30,
+        "valor": 7.32,
+        "referencia": 7.1
+      },
+      {
+        "regra": "oleo_ferro_taxa",
+        "descricao": "ferro 67.4 ppm em 250 h no óleo = 270 ppm/1.000h (desgaste acelerado)",
+        "contribuicao": 22,
+        "valor": 269.6,
+        "referencia": 150
+      },
+      {
+        "regra": "vibracao_mm_s_cusum",
+        "descricao": "deriva sustentada de vibracao_mm_s (CUSUM 15.1, EWMA 7.25, inclinação +0.039/leitura)",
+        "contribuicao": 10.0,
+        "valor": 15.1,
+        "referencia": 5.0
+      },
+      {
+        "regra": "temperatura_c_cusum",
+        "descricao": "deriva sustentada de temperatura_c (CUSUM 10.3, EWMA 93.38, inclinação +0.101/leitura)",
+        "contribuicao": 10.0,
+        "valor": 10.3,
+        "referencia": 5.0
+      }
+    ],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 7.32,
+      "temperatura_c": 93.64,
+      "consumo_l_h": 21.34,
+      "pressao_oleo_bar": 3.62,
+      "ferro_ppm": 67.4
+    }
+  },
+  {
+    "ativo": "CAM-28",
+    "tipo": "caminhao",
+    "nivel": "CRITICO",
+    "score": 72.0,
+    "causa_provavel": "rolamento/lubrificação provável (vibração + metal no óleo)",
+    "acao_recomendada": "Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [
+      {
+        "regra": "vibracao_severa",
+        "descricao": "vibração 7.4 mm/s RMS ≥ 7.1 (severa)",
+        "contribuicao": 30,
+        "valor": 7.43,
+        "referencia": 7.1
+      },
+      {
+        "regra": "oleo_ferro_taxa",
+        "descricao": "ferro 64.6 ppm em 250 h no óleo = 258 ppm/1.000h (desgaste acelerado)",
+        "contribuicao": 22,
+        "valor": 258.4,
+        "referencia": 150
+      },
+      {
+        "regra": "vibracao_mm_s_cusum",
+        "descricao": "deriva sustentada de vibracao_mm_s (CUSUM 15.6, EWMA 7.36, inclinação +0.077/leitura)",
+        "contribuicao": 10.0,
+        "valor": 15.6,
+        "referencia": 5.0
+      },
+      {
+        "regra": "temperatura_c_cusum",
+        "descricao": "deriva sustentada de temperatura_c (CUSUM 8.4, EWMA 94.03, inclinação +0.209/leitura)",
+        "contribuicao": 10.0,
+        "valor": 8.4,
+        "referencia": 5.0
+      }
+    ],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 7.43,
+      "temperatura_c": 94.09,
+      "consumo_l_h": 20.97,
+      "pressao_oleo_bar": 3.58,
+      "ferro_ppm": 64.6
+    }
+  },
+  {
+    "ativo": "TRA-19",
+    "tipo": "trator",
+    "nivel": "CRITICO",
+    "score": 70.0,
+    "causa_provavel": "contaminação externa (poeira) com desgaste em curso",
+    "acao_recomendada": "Inspecionar filtro de ar, vedação e respiro; trocar óleo/filtro e reamostrar",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [
+      {
+        "regra": "oleo_ferro_taxa",
+        "descricao": "ferro 92.7 ppm em 250 h no óleo = 371 ppm/1.000h (desgaste acelerado)",
+        "contribuicao": 22,
+        "valor": 370.8,
+        "referencia": 150
+      },
+      {
+        "regra": "vibracao_alta",
+        "descricao": "vibração 5.1 mm/s RMS ≥ 4.5",
+        "contribuicao": 16,
+        "valor": 5.06,
+        "referencia": 4.5
+      },
+      {
+        "regra": "oleo_silicio",
+        "descricao": "silício 38 ppm — poeira/contaminação externa provável (filtro de ar/vedação)",
+        "contribuicao": 12,
+        "valor": 38,
+        "referencia": 25
+      },
+      {
+        "regra": "vibracao_mm_s_cusum",
+        "descricao": "deriva sustentada de vibracao_mm_s (CUSUM 13.5, EWMA 5.07, inclinação +0.014/leitura)",
+        "contribuicao": 10.0,
+        "valor": 13.5,
+        "referencia": 5.0
+      },
+      {
+        "regra": "temperatura_c_cusum",
+        "descricao": "deriva sustentada de temperatura_c (CUSUM 5.5, EWMA 89.30, inclinação +0.105/leitura)",
+        "contribuicao": 10.0,
+        "valor": 5.5,
+        "referencia": 5.0
+      }
+    ],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 5.06,
+      "temperatura_c": 89.5,
+      "consumo_l_h": 19.34,
+      "pressao_oleo_bar": 3.29,
+      "ferro_ppm": 92.7
+    }
+  },
+  {
+    "ativo": "MOT-18",
+    "tipo": "motor",
+    "nivel": "ALERTA",
+    "score": 60.4,
+    "causa_provavel": "rolamento/lubrificação provável (vibração + metal no óleo)",
+    "acao_recomendada": "Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope",
+    "regime": "carga_alta",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [
+      {
+        "regra": "oleo_ferro_taxa",
+        "descricao": "ferro 46.8 ppm em 250 h no óleo = 187 ppm/1.000h (desgaste acelerado)",
+        "contribuicao": 22,
+        "valor": 187.2,
+        "referencia": 150
+      },
+      {
+        "regra": "vibracao_alta",
+        "descricao": "vibração 6.7 mm/s RMS ≥ 4.5",
+        "contribuicao": 16,
+        "valor": 6.68,
+        "referencia": 4.5
+      },
+      {
+        "regra": "vibracao_mm_s_cusum",
+        "descricao": "deriva sustentada de vibracao_mm_s (CUSUM 9.3, EWMA 6.06, inclinação +0.356/leitura)",
+        "contribuicao": 10.0,
+        "valor": 9.3,
+        "referencia": 5.0
+      },
+      {
+        "regra": "consumo_l_h_z",
+        "descricao": "consumo_l_h 20.51 vs baseline carga_alta 17.30 (z robusto 2.4, n=15)",
+        "contribuicao": 6.4,
+        "valor": 20.51,
+        "referencia": 17.3
+      },
+      {
+        "regra": "vibracao_mm_s_z",
+        "descricao": "vibracao_mm_s 6.68 vs baseline carga_alta 3.25 (z robusto 2.4, n=15)",
+        "contribuicao": 6.0,
+        "valor": 6.68,
+        "referencia": 3.25
+      }
+    ],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 6.68,
+      "temperatura_c": 91.87,
+      "consumo_l_h": 20.51,
+      "pressao_oleo_bar": 3.45,
+      "ferro_ppm": 46.8
+    }
+  },
+  {
+    "ativo": "CAR-09",
+    "tipo": "carreta",
+    "nivel": "ALERTA",
+    "score": 60.0,
+    "causa_provavel": "contaminação externa (poeira) com desgaste em curso",
+    "acao_recomendada": "Inspecionar filtro de ar, vedação e respiro; trocar óleo/filtro e reamostrar",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [
+      {
+        "regra": "oleo_ferro_taxa",
+        "descricao": "ferro 90.9 ppm em 250 h no óleo = 364 ppm/1.000h (desgaste acelerado)",
+        "contribuicao": 22,
+        "valor": 363.6,
+        "referencia": 150
+      },
+      {
+        "regra": "vibracao_alta",
+        "descricao": "vibração 4.6 mm/s RMS ≥ 4.5",
+        "contribuicao": 16,
+        "valor": 4.61,
+        "referencia": 4.5
+      },
+      {
+        "regra": "oleo_silicio",
+        "descricao": "silício 38 ppm — poeira/contaminação externa provável (filtro de ar/vedação)",
+        "contribuicao": 12,
+        "valor": 38,
+        "referencia": 25
+      },
+      {
+        "regra": "vibracao_mm_s_cusum",
+        "descricao": "deriva sustentada de vibracao_mm_s (CUSUM 18.5, EWMA 4.68, inclinação +0.010/leitura)",
+        "contribuicao": 10.0,
+        "valor": 18.5,
+        "referencia": 5.0
+      }
+    ],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 4.61,
+      "temperatura_c": 87.34,
+      "consumo_l_h": 18.59,
+      "pressao_oleo_bar": 3.57,
+      "ferro_ppm": 90.9
+    }
+  },
+  {
+    "ativo": "CAR-27",
+    "tipo": "carreta",
+    "nivel": "ALERTA",
+    "score": 58.0,
+    "causa_provavel": "rolamento/lubrificação provável (vibração + metal no óleo)",
+    "acao_recomendada": "Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [
+      {
+        "regra": "oleo_ferro_taxa",
+        "descricao": "ferro 55.2 ppm em 250 h no óleo = 221 ppm/1.000h (desgaste acelerado)",
+        "contribuicao": 22,
+        "valor": 220.8,
+        "referencia": 150
+      },
+      {
+        "regra": "vibracao_alta",
+        "descricao": "vibração 6.9 mm/s RMS ≥ 4.5",
+        "contribuicao": 16,
+        "valor": 6.87,
+        "referencia": 4.5
+      },
+      {
+        "regra": "vibracao_mm_s_cusum",
+        "descricao": "deriva sustentada de vibracao_mm_s (CUSUM 11.4, EWMA 6.86, inclinação +0.073/leitura)",
+        "contribuicao": 10.0,
+        "valor": 11.4,
+        "referencia": 5.0
+      },
+      {
+        "regra": "temperatura_c_cusum",
+        "descricao": "deriva sustentada de temperatura_c (CUSUM 12.7, EWMA 93.64, inclinação +0.177/leitura)",
+        "contribuicao": 10.0,
+        "valor": 12.7,
+        "referencia": 5.0
+      }
+    ],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 6.87,
+      "temperatura_c": 93.74,
+      "consumo_l_h": 21.06,
+      "pressao_oleo_bar": 3.27,
+      "ferro_ppm": 55.2
+    }
+  },
+  {
+    "ativo": "COL-08",
+    "tipo": "colhedora",
+    "nivel": "ALERTA",
+    "score": 58.0,
+    "causa_provavel": "rolamento/lubrificação provável (vibração + metal no óleo)",
+    "acao_recomendada": "Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [
+      {
+        "regra": "oleo_ferro_taxa",
+        "descricao": "ferro 58.7 ppm em 250 h no óleo = 235 ppm/1.000h (desgaste acelerado)",
+        "contribuicao": 22,
+        "valor": 234.8,
+        "referencia": 150
+      },
+      {
+        "regra": "vibracao_alta",
+        "descricao": "vibração 7.0 mm/s RMS ≥ 4.5",
+        "contribuicao": 16,
+        "valor": 6.98,
+        "referencia": 4.5
+      },
+      {
+        "regra": "vibracao_mm_s_cusum",
+        "descricao": "deriva sustentada de vibracao_mm_s (CUSUM 10.6, EWMA 7.06, inclinação +0.065/leitura)",
+        "contribuicao": 10.0,
+        "valor": 10.6,
+        "referencia": 5.0
+      },
+      {
+        "regra": "temperatura_c_cusum",
+        "descricao": "deriva sustentada de temperatura_c (CUSUM 10.8, EWMA 92.42, inclinação +0.100/leitura)",
+        "contribuicao": 10.0,
+        "valor": 10.8,
+        "referencia": 5.0
+      }
+    ],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 6.98,
+      "temperatura_c": 92.8,
+      "consumo_l_h": 21.33,
+      "pressao_oleo_bar": 3.51,
+      "ferro_ppm": 58.7
+    }
+  },
+  {
+    "ativo": "TRA-07",
+    "tipo": "trator",
+    "nivel": "ALERTA",
+    "score": 58.0,
+    "causa_provavel": "rolamento/lubrificação provável (vibração + metal no óleo)",
+    "acao_recomendada": "Inspecionar rolamento e lubrificação em até 7 dias; coletar espectro/envelope",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [
+      {
+        "regra": "oleo_ferro_taxa",
+        "descricao": "ferro 49.5 ppm em 250 h no óleo = 198 ppm/1.000h (desgaste acelerado)",
+        "contribuicao": 22,
+        "valor": 198.0,
+        "referencia": 150
+      },
+      {
+        "regra": "vibracao_alta",
+        "descricao": "vibração 6.4 mm/s RMS ≥ 4.5",
+        "contribuicao": 16,
+        "valor": 6.4,
+        "referencia": 4.5
+      },
+      {
+        "regra": "vibracao_mm_s_cusum",
+        "descricao": "deriva sustentada de vibracao_mm_s (CUSUM 14.9, EWMA 6.33, inclinação +0.055/leitura)",
+        "contribuicao": 10.0,
+        "valor": 14.9,
+        "referencia": 5.0
+      },
+      {
+        "regra": "temperatura_c_cusum",
+        "descricao": "deriva sustentada de temperatura_c (CUSUM 13.8, EWMA 93.37, inclinação +0.479/leitura)",
+        "contribuicao": 10.0,
+        "valor": 13.8,
+        "referencia": 5.0
+      }
+    ],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 6.4,
+      "temperatura_c": 92.86,
+      "consumo_l_h": 20.56,
+      "pressao_oleo_bar": 3.65,
+      "ferro_ppm": 49.5
+    }
+  },
+  {
+    "ativo": "BOM-29",
+    "tipo": "bomba",
+    "nivel": "ALERTA",
+    "score": 50,
+    "causa_provavel": "contaminação externa (poeira) com desgaste em curso",
+    "acao_recomendada": "Inspecionar filtro de ar, vedação e respiro; trocar óleo/filtro e reamostrar",
+    "regime": "carga_alta",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [
+      {
+        "regra": "oleo_ferro_taxa",
+        "descricao": "ferro 90.5 ppm em 250 h no óleo = 362 ppm/1.000h (desgaste acelerado)",
+        "contribuicao": 22,
+        "valor": 362.0,
+        "referencia": 150
+      },
+      {
+        "regra": "vibracao_alta",
+        "descricao": "vibração 4.8 mm/s RMS ≥ 4.5",
+        "contribuicao": 16,
+        "valor": 4.85,
+        "referencia": 4.5
+      },
+      {
+        "regra": "oleo_silicio",
+        "descricao": "silício 38 ppm — poeira/contaminação externa provável (filtro de ar/vedação)",
+        "contribuicao": 12,
+        "valor": 38,
+        "referencia": 25
+      }
+    ],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 4.85,
+      "temperatura_c": 88.36,
+      "consumo_l_h": 18.99,
+      "pressao_oleo_bar": 3.18,
+      "ferro_ppm": 90.5
+    }
+  },
+  {
+    "ativo": "BOM-05",
+    "tipo": "bomba",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 3.05,
+      "temperatura_c": 85.27,
+      "consumo_l_h": 17.21,
+      "pressao_oleo_bar": 3.58,
+      "ferro_ppm": 9.3
+    }
+  },
+  {
+    "ativo": "BOM-11",
+    "tipo": "bomba",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "carga_alta",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 3.01,
+      "temperatura_c": 84.93,
+      "consumo_l_h": 17.04,
+      "pressao_oleo_bar": 3.58,
+      "ferro_ppm": 6.7
+    }
+  },
+  {
+    "ativo": "BOM-23",
+    "tipo": "bomba",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 3.1,
+      "temperatura_c": 84.73,
+      "consumo_l_h": 17.27,
+      "pressao_oleo_bar": 3.7,
+      "ferro_ppm": 4.9
+    }
+  },
+  {
+    "ativo": "CAM-04",
+    "tipo": "caminhao",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 2.27,
+      "temperatura_c": 81.37,
+      "consumo_l_h": 16.44,
+      "pressao_oleo_bar": 3.51,
+      "ferro_ppm": 10.8
+    }
+  },
+  {
+    "ativo": "CAM-16",
+    "tipo": "caminhao",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 3.17,
+      "temperatura_c": 84.4,
+      "consumo_l_h": 17.84,
+      "pressao_oleo_bar": 3.55,
+      "ferro_ppm": 6.4
+    }
+  },
+  {
+    "ativo": "CAM-22",
+    "tipo": "caminhao",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 2.83,
+      "temperatura_c": 83.47,
+      "consumo_l_h": 16.97,
+      "pressao_oleo_bar": 3.33,
+      "ferro_ppm": 11.3
+    }
+  },
+  {
+    "ativo": "CAR-03",
+    "tipo": "carreta",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 2.7,
+      "temperatura_c": 83.41,
+      "consumo_l_h": 16.79,
+      "pressao_oleo_bar": 3.39,
+      "ferro_ppm": 2.9
+    }
+  },
+  {
+    "ativo": "CAR-15",
+    "tipo": "carreta",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 1.66,
+      "temperatura_c": 81.13,
+      "consumo_l_h": 15.61,
+      "pressao_oleo_bar": 3.46,
+      "ferro_ppm": 7.7
+    }
+  },
+  {
+    "ativo": "CAR-21",
+    "tipo": "carreta",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 2.98,
+      "temperatura_c": 83.54,
+      "consumo_l_h": 16.71,
+      "pressao_oleo_bar": 3.54,
+      "ferro_ppm": 7.8
+    }
+  },
+  {
+    "ativo": "COL-02",
+    "tipo": "colhedora",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 2.29,
+      "temperatura_c": 83.91,
+      "consumo_l_h": 16.66,
+      "pressao_oleo_bar": 3.58,
+      "ferro_ppm": 14.8
+    }
+  },
+  {
+    "ativo": "COL-14",
+    "tipo": "colhedora",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 2.26,
+      "temperatura_c": 82.49,
+      "consumo_l_h": 16.36,
+      "pressao_oleo_bar": 3.32,
+      "ferro_ppm": 8.7
+    }
+  },
+  {
+    "ativo": "COL-26",
+    "tipo": "colhedora",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 2.9,
+      "temperatura_c": 84.24,
+      "consumo_l_h": 16.84,
+      "pressao_oleo_bar": 3.48,
+      "ferro_ppm": 4.0
+    }
+  },
+  {
+    "ativo": "MOT-06",
+    "tipo": "motor",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "carga_alta",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 2.74,
+      "temperatura_c": 84.37,
+      "consumo_l_h": 17.13,
+      "pressao_oleo_bar": 3.63,
+      "ferro_ppm": 6.1
+    }
+  },
+  {
+    "ativo": "MOT-12",
+    "tipo": "motor",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "carga_alta",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 2.54,
+      "temperatura_c": 84.41,
+      "consumo_l_h": 16.1,
+      "pressao_oleo_bar": 3.58,
+      "ferro_ppm": 6.3
+    }
+  },
+  {
+    "ativo": "MOT-24",
+    "tipo": "motor",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 2.98,
+      "temperatura_c": 84.44,
+      "consumo_l_h": 16.37,
+      "pressao_oleo_bar": 3.51,
+      "ferro_ppm": 1.5
+    }
+  },
+  {
+    "ativo": "TRA-01",
+    "tipo": "trator",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 2.85,
+      "temperatura_c": 84.41,
+      "consumo_l_h": 16.09,
+      "pressao_oleo_bar": 3.56,
+      "ferro_ppm": 10.4
+    }
+  },
+  {
+    "ativo": "TRA-13",
+    "tipo": "trator",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 2.77,
+      "temperatura_c": 85.0,
+      "consumo_l_h": 16.89,
+      "pressao_oleo_bar": 3.26,
+      "ferro_ppm": 8.7
+    }
+  },
+  {
+    "ativo": "TRA-25",
+    "tipo": "trator",
+    "nivel": "OK",
+    "score": 0,
+    "causa_provavel": "sem anomalia relevante",
+    "acao_recomendada": "Monitorar na rotina",
+    "regime": "operacao",
+    "instante": "2026-11-29T00:00:00+00:00",
+    "evidencias": [],
+    "qualidade": [],
+    "metricas": {
+      "vibracao_mm_s": 2.71,
+      "temperatura_c": 82.99,
+      "consumo_l_h": 16.93,
+      "pressao_oleo_bar": 3.45,
+      "ferro_ppm": 10.6
+    }
+  }
+]
