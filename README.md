@@ -1,5 +1,8 @@
 # 🛡️ Vigia da Frota
 
+> **Autor:** Carlos Eduardo Azevedo Rodrigues — Nova Andradina–MS. **O que é:** manutenção preditiva de frota agro/indústria em Python, com dados sintéticos de demonstração.
+
+
 **Manutenção preditiva de frota agro/indústria em Python** — telemetria,
 baseline por regime, anomalia explicável, diagnóstico por regras físicas,
 análise de óleo e alerta que vira ordem de serviço.
