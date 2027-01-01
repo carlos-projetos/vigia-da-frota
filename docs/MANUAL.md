@@ -141,7 +141,7 @@ exposta direto na internet. Para carregar um CSV inicial:
 ## 7. Testes do próprio sistema
 
 ```bash
-python3 -m unittest discover -s tests -v   # 19 testes unitários
+python3 -m unittest discover -s tests -v   # 21 testes unitários
 python3 scripts/teste_mesa.py              # 18 cenários simulados
 ```
 

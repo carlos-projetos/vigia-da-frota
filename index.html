@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vigia da Frota — demonstração | Carlos Eduardo Azevedo Rodrigues</title>
+<meta name="description" content="Manutenção preditiva de frota agro e industrial: simulador, alerta explicável e ordem de serviço. Demonstração clicável, sem instalar nada.">
+<style>
+:root{color-scheme:dark;--bg:#03100c;--ink:#f5f8f2;--muted:#bfd0c3;--gold:#f6c945;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(800px 420px at 88% -80px,rgba(246,201,69,.28),transparent 62%),linear-gradient(180deg,#07231a,var(--bg));color:var(--ink);line-height:1.6}
+.wrap{max-width:1000px;margin:auto;padding:28px 16px 48px}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.02;letter-spacing:-.04em;margin:8px 0}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:900;color:var(--gold)}
+.lead{font-size:18px;color:var(--muted);max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:22px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.card strong{color:var(--gold)}
+.btn{display:inline-flex;min-height:52px;align-items:center;padding:13px 22px;border-radius:999px;font-weight:900;text-decoration:none;margin:6px 8px 6px 0}
+.primary{background:linear-gradient(135deg,#ffe98a,#f6c945 48%,#ee9412);color:#211600}
+.ghost{border:1px solid var(--line);color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+iframe{width:100%;height:78vh;border:1px solid var(--line);border-radius:20px;background:#fff}
+code{background:rgba(255,255,255,.1);padding:2px 7px;border-radius:7px}
+ol li{margin:8px 0}.note{color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="eyebrow">Nova Andradina–MS · Manutenção preditiva</p>
+<h1>Vigia da Frota</h1>
+<p class="lead">Ele vigia a telemetria da frota — vibração, temperatura, consumo, pressão e óleo — e avisa <strong>antes</strong> da quebra: score de risco explicado ponto a ponto, causa provável, ação recomendada e ordem de serviço com prioridade e prazo.</p>
+<div class="grid">
+<div class="card"><strong>1 · Simulador</strong><br>Frota fictícia de 30 máquinas por 90 dias, com defeitos plantados: degradação lenta, poeira e falha rápida. É o painel abaixo.</div>
+<div class="card"><strong>2 · Sem falso alarme</strong><br>Compara cada máquina com o histórico dela mesma, no mesmo regime de trabalho. Pico isolado de sensor vira aviso, não ordem de serviço.</div>
+<div class="card"><strong>3 · Telemetria real</strong><br>O mesmo motor aceita CSV pt-BR ou EN da frota de verdade e gera dashboard, alertas e ordens de serviço.</div>
+</div>
+<p>
+<a class="btn primary" href="dashboard.html">Abrir o painel da demonstração</a>
+<a class="btn ghost" href="https://github.com/carlos-projetos/vigia-da-frota/blob/main/docs/MANUAL.md">Manual de uso e teste</a>
+<a class="btn ghost" href="https://github.com/carlos-projetos/vigia-da-frota">Código no GitHub</a>
+</p>
+<h2>Teste você mesmo em 1 minuto</h2>
+<ol>
+<li>Baixe o código no GitHub (botão <em>Code → Download ZIP</em>) e descompacte.</li>
+<li>Na pasta, rode <code>python3 sistema.py</code> — só Python 3.10+, nada para instalar.</li>
+<li>Abra o <code>dashboard.html</code> gerado: 30 ativos, 12 ordens de serviço, cada alerta com causa e ação.</li>
+<li>Para telemetria real: <code>python3 sistema.py analisar telemetria.csv --saida saida/</code></li>
+</ol>
+<h2>Painel gerado pelo simulador</h2>
+<iframe src="dashboard.html" title="Dashboard do Vigia da Frota gerado pelo simulador: 30 ativos, alertas por nível, causa provável e ação recomendada" loading="lazy"></iframe>
+<p class="note"><strong>Limite honesto:</strong> a demonstração usa dados sintéticos e não prova desempenho em frota real. Sem espectro de vibração, a causa é família provável + inspeção, nunca peça condenada. Não promete retorno nem prazo de falha sem histórico real rotulado.</p>
+<p class="note">Autor: Carlos Eduardo Azevedo Rodrigues — Tecnólogo em Gestão da Tecnologia da Informação (UNIFRAN, 2017), mecânico automotivo. <a href="../" style="color:var(--gold)">Todos os projetos</a></p>
+</main>
+</body>
+</html>

@@ -143,6 +143,18 @@ class TestMotor(unittest.TestCase):
         self.assertEqual(len(a1), 30)
         self.assertGreaterEqual(a1[0].score, a1[-1].score)
 
+    def test_pico_isolado_nao_vira_alerta_nem_os(self):
+        # Uma leitura absurda no fim, sem confirmação: aviso de sensor.
+        alerta = self.motor.analisar_ativo(serie(vibs=[2.5] * 29 + [20.0]))
+        self.assertEqual(alerta.nivel, Nivel.OK)
+        self.assertTrue(any("salto brusco isolado" in p for p in alerta.qualidade))
+        self.assertEqual(self.motor.gerar_ordens([alerta]), [])
+
+    def test_salto_sustentado_alerta(self):
+        # Confirmado em leituras seguintes: é máquina, pontua.
+        alerta = self.motor.analisar_ativo(serie(vibs=[2.5] * 27 + [20.0] * 3))
+        self.assertIn(alerta.nivel, (Nivel.ALERTA, Nivel.CRITICO))
+
     def test_poucos_dados_nao_inventa_baseline(self):
         alerta = self.motor.analisar_ativo(serie(vibs=[2.5, 2.6]))
         self.assertEqual(alerta.nivel, Nivel.OK)

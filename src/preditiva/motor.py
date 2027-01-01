@@ -16,7 +16,7 @@ from .baseline import baseline_de, cusum_alta, ewma, inclinacao
 from .diagnostico import diagnosticar
 from .modelos import Alerta, Evidencia, Leitura, Nivel, OrdemServico
 from .oleo import avaliar_oleo
-from .qualidade import aplicar_regime, problemas_qualidade
+from .qualidade import aplicar_regime, pico_isolado, problemas_qualidade
 
 SENSORES = ("vibracao_mm_s", "temperatura_c", "consumo_l_h", "pressao_oleo_bar")
 
@@ -52,7 +52,13 @@ class MotorPreditivo:
         metricas: dict[str, float | None] = {}
 
         for campo in SENSORES:
+            # Pico isolado na última leitura: aviso de sensor, não pontua
+            # como máquina até uma leitura seguinte confirmar (qualidade.py).
+            serie_completa = [l.valor(campo) for l in leituras if l.valor(campo) is not None]
+            sem_confirmacao = pico_isolado(serie_completa, campo)
             valores_recentes = [l.valor(campo) for l in recentes if l.valor(campo) is not None]
+            if sem_confirmacao and valores_recentes:
+                valores_recentes = valores_recentes[:-1]
             if not valores_recentes:
                 metricas[campo] = None
                 continue
@@ -77,6 +83,8 @@ class MotorPreditivo:
                 # Deriva lenta: CUSUM + inclinação na série completa do regime.
                 serie = [l.valor(campo) for l in leituras
                          if l.regime == regime_atual and l.valor(campo) is not None]
+                if sem_confirmacao and serie:
+                    serie = serie[:-1]
                 if len(serie) >= 12 and campo in ("vibracao_mm_s", "temperatura_c"):
                     cusum = cusum_alta(serie[-21:], base.mediana, 0.5, base.sigma)
                     if cusum >= 5:

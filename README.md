@@ -15,6 +15,10 @@ dado proprietário foi copiado.
 Autor: **Carlos Eduardo Azevedo Rodrigues** — Gestão da Tecnologia da
 Informação, UNIFRAN, 2017. Mecânico automotivo.
 
+▶️ **Demonstração clicável (sem instalar nada):
+https://carlos-projetos.github.io/carlos-links/vigia-da-frota/** — painel
+do simulador, como testar em 1 minuto e limites honestos.
+
 📖 **Manual de uso e teste: [`docs/MANUAL.md`](docs/MANUAL.md)** — o que
 faz, como testar no simulador em 1 minuto, telemetria real, como ler o
 resultado e limites honestos.
@@ -60,7 +64,7 @@ src/preditiva/
   api.py          API HTTP JSON (stdlib)
   cli.py          demo / analisar / servir
   sintetico.py    gerador sintético determinístico (demonstração)
-tests/test_vigia.py        19 testes unitários
+tests/test_vigia.py        21 testes unitários
 scripts/teste_mesa.py      teste de mesa simulado → docs/RELATORIO-TESTE-MESA.md
 ```
 
@@ -82,7 +86,7 @@ Detalhe, limites e plano de piloto: `docs/METODOLOGIA.md`.
 ## Testes
 
 ```bash
-python3 -m unittest discover -s tests -v   # 19 testes
+python3 -m unittest discover -s tests -v   # 21 testes
 python3 scripts/teste_mesa.py              # usabilidade/confiabilidade/segurança
 ```
 
