@@ -2,7 +2,6 @@
 
 > **Autor:** Carlos Eduardo Azevedo Rodrigues — Nova Andradina–MS. **O que é:** manutenção preditiva de frota agro/indústria em Python, com dados sintéticos de demonstração.
 
-
 **Manutenção preditiva de frota agro/indústria em Python** — telemetria,
 baseline por regime, anomalia explicável, diagnóstico por regras físicas,
 análise de óleo e alerta que vira ordem de serviço.
@@ -15,6 +14,10 @@ dado proprietário foi copiado.
 
 Autor: **Carlos Eduardo Azevedo Rodrigues** — Gestão da Tecnologia da
 Informação, UNIFRAN, 2017. Mecânico automotivo.
+
+📖 **Manual de uso e teste: [`docs/MANUAL.md`](docs/MANUAL.md)** — o que
+faz, como testar no simulador em 1 minuto, telemetria real, como ler o
+resultado e limites honestos.
 
 ## Rodar em 1 comando
 
