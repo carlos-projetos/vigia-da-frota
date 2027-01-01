@@ -16,7 +16,7 @@ from .baseline import baseline_de, cusum_alta, ewma, inclinacao
 from .diagnostico import diagnosticar
 from .modelos import Alerta, Evidencia, Leitura, Nivel, OrdemServico
 from .oleo import avaliar_oleo
-from .qualidade import aplicar_regime, pico_isolado, problemas_qualidade
+from .qualidade import aplicar_regime, indices_pico_isolado, problemas_qualidade
 
 SENSORES = ("vibracao_mm_s", "temperatura_c", "consumo_l_h", "pressao_oleo_bar")
 
@@ -52,23 +52,28 @@ class MotorPreditivo:
         metricas: dict[str, float | None] = {}
 
         for campo in SENSORES:
-            # Pico isolado na última leitura: aviso de sensor, não pontua
-            # como máquina até uma leitura seguinte confirmar (qualidade.py).
-            serie_completa = [l.valor(campo) for l in leituras if l.valor(campo) is not None]
-            sem_confirmacao = pico_isolado(serie_completa, campo)
-            valores_recentes = [l.valor(campo) for l in recentes if l.valor(campo) is not None]
-            if sem_confirmacao and valores_recentes:
-                valores_recentes = valores_recentes[:-1]
+            # Pico isolado (última leitura aguardando confirmação OU já
+            # desconfirmado pela seguinte): aviso de sensor, fora de média,
+            # baseline e CUSUM. Sustentado pontua normalmente.
+            pares = [(l, l.valor(campo)) for l in leituras if l.valor(campo) is not None]
+            isolados = indices_pico_isolado([v for _l, v in pares], campo)
+            confirmadas = [l for i, (l, _v) in enumerate(pares) if i not in isolados]
+            recentes_c = confirmadas[-cfg.janela_recente:]
+            historico_c = confirmadas[:-cfg.janela_recente] or confirmadas[:1]
+            valores_recentes = [l.valor(campo) for l in recentes_c]
             if not valores_recentes:
                 metricas[campo] = None
                 continue
             atual = statistics.fmean(valores_recentes)
             metricas[campo] = round(atual, 2)
+            if campo == "pressao_oleo_bar":
+                metricas["pressao_baixa_leituras"] = sum(
+                    1 for v in valores_recentes if v < cfg.pressao_oleo_minima)
             # Baseline do mesmo regime; sem amostras, cai para o ativo todo.
-            mesmo_regime = [l.valor(campo) for l in historico if l.regime == regime_atual]
+            mesmo_regime = [l.valor(campo) for l in historico_c if l.regime == regime_atual]
             base = baseline_de(mesmo_regime, campo, regime_atual, cfg.minimo_baseline)
             if base is None:
-                base = baseline_de([l.valor(campo) for l in historico], campo,
+                base = baseline_de([l.valor(campo) for l in historico_c], campo,
                                    "todos", cfg.minimo_baseline)
             if base is not None:
                 z = base.z(atual)
@@ -81,10 +86,7 @@ class MotorPreditivo:
                         f"{base.mediana:.2f} (z robusto {z_efetivo:.1f}, n={base.amostras})",
                         round(pontos, 1), round(atual, 2), round(base.mediana, 2)))
                 # Deriva lenta: CUSUM + inclinação na série completa do regime.
-                serie = [l.valor(campo) for l in leituras
-                         if l.regime == regime_atual and l.valor(campo) is not None]
-                if sem_confirmacao and serie:
-                    serie = serie[:-1]
+                serie = [l.valor(campo) for l in confirmadas if l.regime == regime_atual]
                 if len(serie) >= 12 and campo in ("vibracao_mm_s", "temperatura_c"):
                     cusum = cusum_alta(serie[-21:], base.mediana, 0.5, base.sigma)
                     if cusum >= 5:
@@ -113,8 +115,10 @@ class MotorPreditivo:
                                         f"temperatura média {temp:.0f} °C ≥ {cfg.temperatura_alerta:g} °C",
                                         10, temp, cfg.temperatura_alerta))
         pressao = metricas.get("pressao_oleo_bar")
+        # Média da janela dilui queda sustentada: 3+ leituras baixas contam.
         if pressao is not None and regime_atual in ("operacao", "carga_alta") \
-                and pressao < cfg.pressao_oleo_minima:
+                and (pressao < cfg.pressao_oleo_minima
+                     or (metricas.get("pressao_baixa_leituras") or 0) >= 3):
             evidencias.append(Evidencia("pressao_oleo_baixa",
                                         f"pressão de óleo {pressao:.1f} bar em operação",
                                         26, pressao, cfg.pressao_oleo_minima))

@@ -150,6 +150,18 @@ class TestMotor(unittest.TestCase):
         self.assertTrue(any("salto brusco isolado" in p for p in alerta.qualidade))
         self.assertEqual(self.motor.gerar_ordens([alerta]), [])
 
+    def test_pico_desconfirmado_nao_vira_os_no_dia_seguinte(self):
+        # Pico no penúltimo dia + leitura normal: desconfirmado, sem OS.
+        alerta = self.motor.analisar_ativo(serie(vibs=[2.5] * 28 + [20.0, 2.5]))
+        self.assertEqual(alerta.nivel, Nivel.OK)
+        self.assertEqual(self.motor.gerar_ordens([alerta]), [])
+        self.assertTrue(any("desconfirmado" in p for p in alerta.qualidade))
+
+    def test_pico_unico_moderado_nao_vira_os(self):
+        alerta = self.motor.analisar_ativo(serie(vibs=[2.5] * 29 + [8.0]))
+        self.assertEqual(alerta.nivel, Nivel.OK)
+        self.assertEqual(self.motor.gerar_ordens([alerta]), [])
+
     def test_salto_sustentado_alerta(self):
         # Confirmado em leituras seguintes: é máquina, pontua.
         alerta = self.motor.analisar_ativo(serie(vibs=[2.5] * 27 + [20.0] * 3))

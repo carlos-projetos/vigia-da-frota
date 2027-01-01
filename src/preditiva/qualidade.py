@@ -35,32 +35,44 @@ def aplicar_regime(leituras: list[Leitura]) -> list[Leitura]:
     return [replace(l, regime=classificar_regime(l)) for l in leituras]
 
 
-# Salto isolado: só a ÚLTIMA leitura destoa e as anteriores estavam normais.
-# Isso é sensor/conector até prova em contrário — exige confirmação em
-# leitura seguinte antes de pontuar como máquina. Salto sustentado
-# (2+ leituras altas) NÃO é isolado e pontua normalmente.
+# Salto isolado: UMA leitura destoa e as vizinhas estavam normais — na
+# última posição (aguardando confirmação) ou no meio da janela (a leitura
+# seguinte já desconfirmou). Isso é sensor/conector até prova em contrário
+# e NÃO pontua como máquina. Salto sustentado (2+ leituras altas seguidas)
+# não é isolado e pontua normalmente.
 _SALTO = {  # campo: (razão mínima vs mediana, diferença mínima)
-    "vibracao_mm_s": (4.0, 5.0),
+    "vibracao_mm_s": (3.0, 4.0),
     "temperatura_c": (1.25, 20.0),
     "consumo_l_h": (2.5, 10.0),
 }
 
 
-def pico_isolado(valores: list[float], campo: str) -> bool:
-    """True se só o último valor é um salto brusco sem confirmação."""
-    if len(valores) < 4:
-        return False
-    ultimo, anteriores = valores[-1], valores[:-1]
-    mediana = statistics.median(anteriores)
+def _eh_salto(valor: float, mediana: float, campo: str) -> bool:
     if campo == "pressao_oleo_bar":  # anomalia é para baixo
-        return mediana >= 1.0 and ultimo < mediana * 0.4 and anteriores[-1] >= mediana * 0.7
-    razao, diferenca = _SALTO.get(campo, (4.0, 5.0))
-    if mediana <= 0:
-        return False
-    # A penúltima também alta = salto sustentado, não isolado.
-    if anteriores[-1] > mediana * razao:
-        return False
-    return ultimo > mediana * razao and ultimo - mediana > diferenca
+        return mediana >= 1.0 and valor < mediana * 0.4
+    razao, diferenca = _SALTO.get(campo, (3.0, 4.0))
+    return mediana > 0 and valor > mediana * razao and valor - mediana > diferenca
+
+
+def indices_pico_isolado(valores: list[float], campo: str) -> set[int]:
+    """Índices de leituras isoladas sem confirmação das vizinhas."""
+    if len(valores) < 4:
+        return set()
+    mediana = statistics.median(valores)
+    isolados = set()
+    for i, valor in enumerate(valores):
+        if not _eh_salto(valor, mediana, campo):
+            continue
+        vizinhos = [valores[j] for j in (i - 1, i + 1) if 0 <= j < len(valores)]
+        # Vizinho também em salto = sustentado, pontua como máquina.
+        if vizinhos and not any(_eh_salto(v, mediana, campo) for v in vizinhos):
+            isolados.add(i)
+    return isolados
+
+
+def pico_isolado(valores: list[float], campo: str) -> bool:
+    """True se a última leitura é salto brusco sem confirmação."""
+    return bool(valores) and (len(valores) - 1) in indices_pico_isolado(valores, campo)
 
 
 def problemas_qualidade(leituras: list[Leitura]) -> list[str]:
@@ -82,10 +94,15 @@ def problemas_qualidade(leituras: list[Leitura]) -> list[str]:
         ):
             problemas.append(f"{campo} travado em {presentes[-1]:g} há 8+ leituras — sensor suspeito")
         # Salto brusco isolado costuma ser sensor/conector, não degradação.
-        if pico_isolado(presentes, campo):
-            mediana = statistics.median(presentes[:-1])
-            problemas.append(f"{campo} salto brusco isolado ({mediana:g} → {presentes[-1]:g}) "
-                             "— aguardando confirmação, não pontuado como máquina")
+        isolados = indices_pico_isolado(presentes, campo)
+        recentes_isolados = [i for i in isolados if i >= len(presentes) - 7]
+        if recentes_isolados:
+            i = max(recentes_isolados)
+            mediana = statistics.median(presentes)
+            estado = ("aguardando confirmação" if i == len(presentes) - 1
+                      else "desconfirmado pela leitura seguinte")
+            problemas.append(f"{campo} salto brusco isolado ({mediana:g} → {presentes[i]:g}) "
+                             f"— {estado}, não pontuado como máquina")
     # Horímetro andando para trás = troca de painel/erro de digitação.
     horas = [l.horas for l in leituras if l.horas is not None]
     if any(b < a for a, b in zip(horas, horas[1:])):

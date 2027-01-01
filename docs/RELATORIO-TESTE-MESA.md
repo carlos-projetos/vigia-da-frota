@@ -21,7 +21,7 @@ Teste de mesa simulado executado contra o código real (`scripts/teste_mesa.py`)
 | Lead time: alerta antes da vibração severa (7,1 mm/s) | ✅ PASS | alerta no dia 25, severo no dia 50 (antecedência 25 dias no cenário) |
 | Troca de regime não gera falso alerta | ✅ PASS | nível=OK score=0 |
 | Ativo novo com 2 leituras: sem baseline inventado | ✅ PASS | nível=OK |
-| Desempenho: 200 ativos × 365 dias (73 mil leituras) | ✅ PASS | 2.28s para gerar+analisar 73000 leituras |
+| Desempenho: 200 ativos × 365 dias (73 mil leituras) | ✅ PASS | 2.48s para gerar+analisar 73000 leituras |
 | Determinismo: mesma entrada → mesmo resultado | ✅ PASS | scores idênticos em 2 execuções |
 | CSV com 1/3 de linhas ruins: aproveita o válido e reporta | ✅ PASS | 200 válidas, 100 erros reportados com linha |
 

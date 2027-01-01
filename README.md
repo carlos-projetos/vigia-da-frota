@@ -64,7 +64,7 @@ src/preditiva/
   api.py          API HTTP JSON (stdlib)
   cli.py          demo / analisar / servir
   sintetico.py    gerador sintético determinístico (demonstração)
-tests/test_vigia.py        21 testes unitários
+tests/test_vigia.py        23 testes unitários
 scripts/teste_mesa.py      teste de mesa simulado → docs/RELATORIO-TESTE-MESA.md
 ```
 
@@ -86,7 +86,7 @@ Detalhe, limites e plano de piloto: `docs/METODOLOGIA.md`.
 ## Testes
 
 ```bash
-python3 -m unittest discover -s tests -v   # 21 testes
+python3 -m unittest discover -s tests -v   # 23 testes
 python3 scripts/teste_mesa.py              # usabilidade/confiabilidade/segurança
 ```
 
