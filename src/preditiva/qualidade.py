@@ -41,7 +41,7 @@ def aplicar_regime(leituras: list[Leitura]) -> list[Leitura]:
 # e NÃO pontua como máquina. Salto sustentado (2+ leituras altas seguidas)
 # não é isolado e pontua normalmente.
 _SALTO = {  # campo: (razão mínima vs mediana, diferença mínima)
-    "vibracao_mm_s": (3.0, 4.0),
+    "vibracao_mm_s": (2.0, 2.5),
     "temperatura_c": (1.25, 20.0),
     "consumo_l_h": (2.5, 10.0),
 }
@@ -50,7 +50,7 @@ _SALTO = {  # campo: (razão mínima vs mediana, diferença mínima)
 def _eh_salto(valor: float, mediana: float, campo: str) -> bool:
     if campo == "pressao_oleo_bar":  # anomalia é para baixo
         return mediana >= 1.0 and valor < mediana * 0.4
-    razao, diferenca = _SALTO.get(campo, (3.0, 4.0))
+    razao, diferenca = _SALTO.get(campo, (2.0, 2.5))
     return mediana > 0 and valor > mediana * razao and valor - mediana > diferenca
 
 
